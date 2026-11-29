@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,83 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eFootball DYNASTY</title>
 <style>
-:root{
---bg:#090909;--panel:#151515;--gold:#d6ad52;
---line:#302c22;--muted:#aaa;
-}
+:root{--bg:#090909;--panel:#151515;--gold:#d6ad52;--line:#302c22;--muted:#aaa}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:#eee;
-font-family:Arial,sans-serif
-}
-header{
-border-bottom:1px solid var(--line);
-padding:15px
-}
+body{margin:0;background:var(--bg);color:#eee;font-family:Arial,sans-serif}
+header{border-bottom:1px solid var(--line);padding:15px}
 .wrap{max-width:1120px;margin:auto;padding:0 12px}
 .top{display:flex;align-items:center;gap:12px}
-.logo{
-width:55px;height:55px;border-radius:50%;
-background:#171717;border:2px solid var(--gold);
-display:grid;place-items:center;font-size:22px
-}
+.logo{width:55px;height:55px;border-radius:50%;background:#171717;border:2px solid var(--gold);display:grid;place-items:center;font-size:22px}
 .brand strong{display:block;color:var(--gold);letter-spacing:2px}
 .brand span{font-size:11px;color:var(--muted);letter-spacing:2px}
 nav{display:flex;gap:8px;overflow:auto;padding:15px 0}
-button{
-cursor:pointer;border:1px solid var(--line);
-background:#171717;color:white;border-radius:30px;
-padding:12px 17px;font-size:14px
-}
-button.active{
-background:var(--gold);color:#111;font-weight:bold
-}
+button{cursor:pointer;border:1px solid var(--line);background:#171717;color:white;border-radius:30px;padding:12px 17px;font-size:14px;white-space:nowrap}
+button.active{background:var(--gold);color:#111;font-weight:bold}
 main{padding:20px 0 45px}
-.hero,.panel,.card{
-background:linear-gradient(145deg,#191919,#111);
-border:1px solid var(--line);border-radius:18px;
-padding:22px;margin-bottom:16px
-}
+.hero,.panel,.card{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
 .hero{border-color:#554322}
 .eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px}
 h1{font-size:34px;margin:12px 0}
 h2{font-size:21px}
 p{color:#bbb;line-height:1.5}
-.action{
-background:var(--gold);color:#111;border:0;
-border-radius:10px;font-weight:bold
-}
-.grid{
-display:grid;grid-template-columns:repeat(3,1fr);gap:12px
-}
+.action{background:var(--gold);color:#111;border:0;border-radius:10px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .kpi{font-size:30px;color:var(--gold);font-weight:bold}
 .kpi-label{color:var(--muted);margin-top:8px}
 .page{display:none}
 .page.active{display:block}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-input,select{
-width:100%;padding:13px;margin:8px 0;
-background:#0c0c0c;color:white;
-border:1px solid #554322;border-radius:10px
-}
-.team{
-padding:13px;border:1px solid var(--line);
-border-radius:12px;margin-top:10px;
-display:flex;justify-content:space-between;
-align-items:center;gap:10px
-}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{width:100%;padding:13px;margin:8px 0;background:#0c0c0c;color:white;border:1px solid #554322;border-radius:10px}
+.team,.match{padding:13px;border:1px solid var(--line);border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .del{color:#ff8888;border-color:#663333}
-table{width:100%;border-collapse:collapse}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
 .table-wrap{overflow:auto}
-footer{
-border-top:1px solid var(--line);padding:22px;
-text-align:center;color:var(--muted);font-size:12px
-}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gold)}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}
+.match .home{text-align:right}
+.match .away{text-align:left}
+.score{font-weight:bold;min-width:72px}
+.round-label{color:var(--gold);font-weight:bold;margin:15px 0}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){
 .grid{grid-template-columns:1fr}
 h1{font-size:29px}
 .hero,.panel,.card{padding:18px}
+.match{gap:8px}
 }
 </style>
 </head>
@@ -125,21 +91,21 @@ h1{font-size:29px}
 <div class="grid">
 <div class="card">
 <div class="kpi">1</div>
-<div class="kpi-label">Campeonatos de teste</div>
+<div class="kpi-label">Campeonato</div>
 </div>
 <div class="card">
-<div class="kpi">0</div>
-<div class="kpi-label">Partidas cadastradas</div>
+<div class="kpi" id="totalMatches">10</div>
+<div class="kpi-label">Jogos da rodada</div>
 </div>
 <div class="card">
-<div class="kpi" id="totalTeams">0</div>
+<div class="kpi" id="totalTeams">20</div>
 <div class="kpi-label">Equipes cadastradas</div>
 </div>
 </div>
 
 <div class="panel">
 <h3>🏆 Bem-vindo à eFootball DYNASTY</h3>
-<p>Seu portal para acompanhar as competições.</p>
+<p>Brasileirão Série A — 30ª rodada.</p>
 </div>
 </section>
 
@@ -147,16 +113,22 @@ h1{font-size:29px}
 <div class="section-title"><h2>Campeonatos</h2></div>
 <div class="panel">
 <h3>Brasileirão Série A</h3>
-<p id="champTeams">Nenhuma equipe cadastrada ainda.</p>
+<p id="champTeams"></p>
+<button onclick="showPage('jogos')">Ver jogos</button>
+<button onclick="showPage('classificacao')">Ver classificação</button>
 </div>
 </section>
 
 <section id="classificacao" class="page">
-<div class="section-title"><h2>Classificação</h2></div>
+<div class="section-title"><h2>Classificação — Brasileirão Série A</h2></div>
 <div class="panel table-wrap">
 <table>
 <thead>
-<tr><th>Equipe</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th></tr>
+<tr>
+<th>#</th><th>Equipe</th><th>Pts</th><th>J</th>
+<th>V</th><th>E</th><th>D</th><th>GP</th>
+<th>GC</th><th>SG</th><th>%</th>
+</tr>
 </thead>
 <tbody id="tableTeams"></tbody>
 </table>
@@ -164,9 +136,13 @@ h1{font-size:29px}
 </section>
 
 <section id="jogos" class="page">
-<div class="section-title"><h2>Jogos e resultados</h2></div>
+<div class="section-title">
+<h2>Jogos e resultados</h2>
+<span>Brasileirão Série A</span>
+</div>
 <div class="panel">
-<p>Área de jogos. A próxima etapa será cadastrar partidas e resultados.</p>
+<div class="round-label">30ª RODADA</div>
+<div id="matchesList"></div>
 </div>
 </section>
 
@@ -181,93 +157,232 @@ h1{font-size:29px}
 </div>
 
 <div class="panel">
+<h3>Editar resultados — 30ª rodada</h3>
+<p>Preencha os gols para registrar ou atualizar um resultado.</p>
+<div id="adminMatches"></div>
+<button class="action" onclick="saveScores()">Salvar resultados</button>
+</div>
+
+<div class="panel">
 <h3>Administração</h3>
-<p>Cadastre as equipes do campeonato. Os dados ficam salvos neste navegador.</p>
+<p>Dados salvos neste navegador.</p>
+<button class="del" onclick="resetLocal()">Restaurar dados iniciais</button>
 </div>
 </section>
 
 </main>
 
-<footer>
-eFOOTBALL DYNASTY · CENTRAL DE CAMPEONATOS
-</footer>
+<footer>eFOOTBALL DYNASTY · CENTRAL DE CAMPEONATOS</footer>
 
 <script>
-let teams=JSON.parse(localStorage.getItem("dynastyTeams")||"[]");
+const baseTeams=[
+{name:'Remo',pts:68,j:29,v:21,e:5,d:3,gp:101,gc:48},
+{name:'Palmeiras',pts:62,j:29,v:20,e:2,d:7,gp:90,gc:45},
+{name:'Bahia',pts:61,j:29,v:18,e:7,d:4,gp:118,gc:65},
+{name:'Fluminense',pts:59,j:29,v:18,e:5,d:6,gp:105,gc:52},
+{name:'Santos',pts:55,j:29,v:17,e:4,d:8,gp:71,gc:66},
+{name:'Flamengo',pts:51,j:29,v:15,e:6,d:8,gp:75,gc:55},
+{name:'Botafogo',pts:43,j:29,v:12,e:7,d:10,gp:61,gc:43},
+{name:'Cruzeiro',pts:43,j:29,v:12,e:7,d:10,gp:68,gc:56},
+{name:'Vitória',pts:43,j:30,v:11,e:10,d:9,gp:44,gc:37},
+{name:'Ponte Preta',pts:42,j:29,v:12,e:6,d:11,gp:67,gc:52},
+{name:'Chapecoense',pts:41,j:29,v:10,e:11,d:8,gp:78,gc:60},
+{name:'Vasco',pts:38,j:29,v:11,e:5,d:13,gp:88,gc:89},
+{name:'Ceará',pts:34,j:29,v:9,e:7,d:13,gp:58,gc:76},
+{name:'Atlético Paranaense',pts:31,j:30,v:9,e:10,d:13,gp:63,gc:88},
+{name:'Fortaleza',pts:27,j:29,v:7,e:6,d:16,gp:40,gc:74},
+{name:'São Paulo',pts:25,j:29,v:5,e:10,d:14,gp:40,gc:51},
+{name:'Bragantino',pts:24,j:29,v:5,e:9,d:15,gp:24,gc:50},
+{name:'Corinthians',pts:22,j:29,v:5,e:7,d:17,gp:27,gc:75},
+{name:'Atlético Mineiro',pts:21,j:29,v:5,e:6,d:18,gp:22,gc:76},
+{name:'Internacional',pts:15,j:29,v:3,e:6,d:20,gp:38,gc:120}
+];
+
+const initialMatches=[
+{home:'Atlético Paranaense',away:'Vitória',hg:0,ag:3},
+{home:'Chapecoense',away:'Bragantino',hg:null,ag:null},
+{home:'Fluminense',away:'Bahia',hg:null,ag:null},
+{home:'Vasco',away:'Remo',hg:null,ag:null},
+{home:'Palmeiras',away:'Ponte Preta',hg:null,ag:null},
+{home:'Flamengo',away:'Fortaleza',hg:null,ag:null},
+{home:'Internacional',away:'Corinthians',hg:null,ag:null},
+{home:'Botafogo',away:'Atlético Mineiro',hg:null,ag:null},
+{home:'Santos',away:'Ceará',hg:null,ag:null},
+{home:'Cruzeiro',away:'São Paulo',hg:null,ag:null}
+];
+
+let teams=JSON.parse(localStorage.getItem('dynastyTeams')||'null');
+let matches=JSON.parse(localStorage.getItem('dynastyMatches')||'null');
+
+if(!teams) teams=baseTeams.map(t=>({...t}));
+if(!matches) matches=initialMatches.map(m=>({...m}));
 
 function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelector('[data-page="'+id+'"]').classList.add("active");
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+let tab=document.querySelector('[data-page="'+id+'"]');
+if(tab)tab.classList.add('active');
 }
 
-document.querySelectorAll(".tab").forEach(b=>{
-b.addEventListener("click",()=>showPage(b.dataset.page));
+document.querySelectorAll('.tab').forEach(b=>{
+b.addEventListener('click',()=>showPage(b.dataset.page));
 });
 
-function saveTeams(){
-localStorage.setItem("dynastyTeams",JSON.stringify(teams));
-renderTeams();
+function save(){
+localStorage.setItem('dynastyTeams',JSON.stringify(teams));
+localStorage.setItem('dynastyMatches',JSON.stringify(matches));
+render();
 }
 
 function addTeam(){
-let input=document.getElementById("teamName");
+let input=document.getElementById('teamName');
 let name=input.value.trim();
-if(!name){alert("Digite o nome da equipe.");return;}
+if(!name){alert('Digite o nome da equipe.');return;}
 if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){
-alert("Essa equipe já está cadastrada.");return;
+alert('Essa equipe já está cadastrada.');return;
 }
-teams.push({name:name,pts:0,j:0,v:0,e:0,d:0});
-input.value="";
-saveTeams();
+teams.push({name,pts:0,j:0,v:0,e:0,d:0,gp:0,gc:0});
+input.value='';
+save();
 }
 
 function removeTeam(index){
-if(confirm("Deseja remover esta equipe?")){
-teams.splice(index,1);
-saveTeams();
+if(confirm('Deseja remover esta equipe?')){
+let removed=teams.splice(index,1)[0];
+matches=matches.filter(m=>m.home!==removed.name&&m.away!==removed.name);
+save();
 }
 }
 
-function renderTeams(){
-let list=document.getElementById("teamList");
-list.innerHTML="";
+function render(){
+document.getElementById('totalTeams').textContent=teams.length;
+document.getElementById('totalMatches').textContent=matches.length;
+document.getElementById('champTeams').textContent=teams.map(t=>t.name).join(' • ')||'Nenhuma equipe cadastrada';
+
+let list=document.getElementById('teamList');
+list.innerHTML='';
 teams.forEach((t,i)=>{
-let div=document.createElement("div");
-div.className="team";
-let span=document.createElement("span");
-span.textContent=t.name;
-let btn=document.createElement("button");
-btn.textContent="Excluir";
-btn.className="del";
-btn.onclick=()=>removeTeam(i);
-div.appendChild(span);
-div.appendChild(btn);
-list.appendChild(div);
+let div=document.createElement('div');
+div.className='team';
+let s=document.createElement('span');
+s.textContent=t.name;
+let b=document.createElement('button');
+b.textContent='Excluir';
+b.className='del';
+b.onclick=()=>removeTeam(i);
+div.append(s,b);
+list.append(div);
 });
 
-document.getElementById("totalTeams").textContent=teams.length;
-document.getElementById("champTeams").textContent=
-teams.length?teams.map(t=>t.name).join(" • "):
-"Nenhuma equipe cadastrada ainda.";
-
-let sorted=[...teams].sort((a,b)=>b.pts-a.pts);
-let tbody=document.getElementById("tableTeams");
-tbody.innerHTML="";
-sorted.forEach(t=>{
-let tr=document.createElement("tr");
-[t.name,t.pts,t.j,t.v,t.e,t.d].forEach(val=>{
-let td=document.createElement("td");
-td.textContent=val;
-tr.appendChild(td);
+let sorted=[...teams].sort((a,b)=>b.pts-a.pts||((b.gp-b.gc)-(a.gp-a.gc)));
+let tb=document.getElementById('tableTeams');
+tb.innerHTML='';
+sorted.forEach((t,i)=>{
+let tr=document.createElement('tr');
+[i+1,t.name,t.pts,t.j,t.v,t.e,t.d,t.gp,t.gc,t.gp-t.gc,t.j?Math.round(t.pts/(t.j*3)*100):0].forEach(x=>{
+let td=document.createElement('td');
+td.textContent=x;
+tr.append(td);
 });
-tbody.appendChild(tr);
+tb.append(tr);
+});
+
+let ml=document.getElementById('matchesList');
+ml.innerHTML='';
+matches.forEach(m=>{
+let div=document.createElement('div');
+div.className='match';
+let h=document.createElement('div');
+h.className='home';
+h.textContent=m.home;
+let score=document.createElement('div');
+score.className='score';
+score.textContent=m.hg==null?'X':m.hg+' × '+m.ag;
+let a=document.createElement('div');
+a.className='away';
+a.textContent=m.away;
+div.append(h,score,a);
+ml.append(div);
+});
+
+let am=document.getElementById('adminMatches');
+am.innerHTML='';
+matches.forEach((m,i)=>{
+let row=document.createElement('div');
+row.className='team';
+row.style.flexWrap='wrap';
+row.innerHTML=`<span style="flex:1;min-width:120px">${m.home} × ${m.away}</span>
+<input style="width:65px" type="number" min="0" id="hg${i}" placeholder="Gols" value="${m.hg??''}">
+<span>×</span>
+<input style="width:65px" type="number" min="0" id="ag${i}" placeholder="Gols" value="${m.ag??''}">`;
+am.append(row);
 });
 }
 
-renderTeams();
-</script>
+function saveScores(){
+matches.forEach((m,i)=>{
+let h=document.getElementById('hg'+i).value;
+let a=document.getElementById('ag'+i).value;
+m.hg=h===''?null:Math.max(0,Number(h));
+m.ag=a===''?null:Math.max(0,Number(a));
+});
+applyResults();
+save();
+alert('Resultados salvos!');
+}
 
+function applyResults(){
+let fresh=baseTeams.map(t=>({...t}));
+
+matches.forEach(m=>{
+if(m.hg==null||m.ag==null)return;
+let home=fresh.find(t=>t.name===m.home);
+let away=fresh.find(t=>t.name===m.away);
+if(!home||!away)return;
+
+// O jogo Atlético Paranaense 0 x 3 Vitória já está
+// contabilizado na tabela inicial enviada como referência.
+if(m.home==='Atlético Paranaense'&&m.away==='Vitória')return;
+
+home.j++;
+away.j++;
+home.gp+=m.hg;
+home.gc+=m.ag;
+away.gp+=m.ag;
+away.gc+=m.hg;
+
+if(m.hg>m.ag){
+home.v++;
+home.pts+=3;
+away.d++;
+}else if(m.hg<m.ag){
+away.v++;
+away.pts+=3;
+home.d++;
+}else{
+home.e++;
+away.e++;
+home.pts++;
+away.pts++;
+}
+});
+
+teams=teams.map(t=>{
+let b=fresh.find(x=>x.name===t.name);
+return b?b:t;
+});
+}
+
+function resetLocal(){
+if(confirm('Restaurar os dados iniciais da tabela e rodada? Isso apagará alterações locais de equipes e resultados.')){
+teams=baseTeams.map(t=>({...t}));
+matches=initialMatches.map(m=>({...m}));
+save();
+}
+}
+
+render();
+</script>
 </body>
 </html>
